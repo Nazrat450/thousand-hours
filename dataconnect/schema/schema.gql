@@ -1,0 +1,31 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Skill @table {
+  user: User!
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  targetHours: Int
+}
+
+type PracticeSession @table {
+  user: User!
+  skill: Skill!
+  durationMinutes: Int!
+  sessionDate: Date!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type SkillProgress @table {
+  user: User!
+  skill: Skill!
+  totalMinutes: Int!
+  currentLevel: Int!
+  updatedAt: Timestamp!
+}

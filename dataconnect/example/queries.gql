@@ -1,0 +1,32 @@
+query ListAllMovies @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only lists general movie information.") {
+  movies {
+    id
+    title
+    releaseYear
+    genre
+  }
+}
+
+query GetMovieById($id: String!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it retrieves a single movie by its ID.") {
+  movies(where: {id: {eq: $id}}) {
+    id
+    title
+    releaseYear
+    genre
+    description
+  }
+}
+
+mutation CreateMovie($title: String!, $releaseYear: Int!, $genre: String!) @auth(level: USER, insecureReason: "This operation allows any logged in user to create a new movie entry.") {
+  movie_insert(data: {
+    title: $title,
+    releaseYear: $releaseYear,
+    genre: $genre
+  })
+}
+
+mutation UpdateMovieDescription($id: String!, $description: String!) @auth(expr: "auth.token.admin == true") {
+  movie_update(key: {id: $id}, data: {
+    description: $description
+  })
+}

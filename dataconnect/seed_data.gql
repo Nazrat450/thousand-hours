@@ -1,0 +1,99 @@
+mutation SeedDemoData @transaction @auth(level: PUBLIC, insecureReason: "This is a seed data mutation for demonstration purposes and does not expose sensitive information.") {
+  user_insertMany(data: [
+    {
+      id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-01-15T10:00:00Z",
+      displayName: "Alice Smith",
+      email: "alice.smith@example.com",
+      photoUrl: "https://example.com/alice.jpg"
+    },
+    {
+      id: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      createdAt: "2023-01-20T11:30:00Z",
+      displayName: "Bob Johnson",
+      email: "bob.johnson@example.com",
+      photoUrl: "https://example.com/bob.jpg"
+    }
+  ])
+  skill_insertMany(data: [
+    {
+      id: "c3d4e5f6-a7b8-9012-3456-7890abcdef12",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-02-01T09:00:00Z",
+      description: "Learning advanced JavaScript concepts and frameworks.",
+      name: "Advanced JavaScript",
+      targetHours: 200
+    },
+    {
+      id: "d4e5f6a7-b8c9-0123-4567-890abcdef234",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-02-05T14:00:00Z",
+      description: "Mastering the fundamentals of oil painting.",
+      name: "Oil Painting Techniques",
+      targetHours: 150
+    },
+    {
+      id: "e5f6a7b8-c9d0-1234-5678-90abcdef3456",
+      userId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      createdAt: "2023-02-10T10:00:00Z",
+      description: "Developing skills in mobile app UI/UX design.",
+      name: "Mobile UI/UX Design",
+      targetHours: 180
+    }
+  ])
+  skillProgress_insertMany(data: [
+    {
+      id: "f6a7b8c9-d0e1-2345-6789-0abcdef45678",
+      skillId: "c3d4e5f6-a7b8-9012-3456-7890abcdef12",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      currentLevel: 3,
+      totalMinutes: 6000,
+      updatedAt: "2023-03-01T15:00:00Z"
+    },
+    {
+      id: "a7b8c9d0-e1f2-3456-7890-abcdef567890",
+      skillId: "d4e5f6a7-b8c9-0123-4567-890abcdef234",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      currentLevel: 2,
+      totalMinutes: 4500,
+      updatedAt: "2023-03-05T16:00:00Z"
+    },
+    {
+      id: "b8c9d0e1-f2a3-4567-8901-234567abcdef",
+      skillId: "e5f6a7b8-c9d0-1234-5678-90abcdef3456",
+      userId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      currentLevel: 4,
+      totalMinutes: 7200,
+      updatedAt: "2023-03-10T17:00:00Z"
+    }
+  ])
+  practiceSession_insertMany(data: [
+    {
+      id: "c9d0e1f2-a3b4-5678-9012-34567abcdef0",
+      skillId: "c3d4e5f6-a7b8-9012-3456-7890abcdef12",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-03-01T10:00:00Z",
+      durationMinutes: 90,
+      notes: "Focused on React hooks and state management.",
+      sessionDate: "2023-03-01"
+    },
+    {
+      id: "d0e1f2a3-b4c5-6789-0123-4567abcdef12",
+      skillId: "d4e5f6a7-b8c9-0123-4567-890abcdef234",
+      userId: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      createdAt: "2023-03-03T14:00:00Z",
+      durationMinutes: 60,
+      notes: "Experimented with impasto techniques.",
+      sessionDate: "2023-03-03"
+    },
+    {
+      id: "e1f2a3b4-c5d6-7890-1234-5678abcdef23",
+      skillId: "e5f6a7b8-c9d0-1234-5678-90abcdef3456",
+      userId: "b2c3d4e5-f6a7-8901-2345-67890abcdef0",
+      createdAt: "2023-03-08T11:00:00Z",
+      durationMinutes: 120,
+      notes: "Prototyped a new navigation flow for mobile app.",
+      sessionDate: "2023-03-08"
+    }
+  ])
+}

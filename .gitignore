@@ -1,7 +1,13 @@
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# dependencies
+# Dependencies
 node_modules/
+
+# Environment and secrets (never commit)
+.env
+.env.*
+!.env.example
+.env*.local
 
 # Expo
 .expo/
@@ -9,7 +15,9 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native build outputs
+/ios
+/android
 .kotlin/
 *.orig.*
 *.jks
@@ -21,21 +29,64 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
+# Debug and logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.log
+firebase-debug.log
+firebase-debug.*.log
+
+# Jest
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Firebase Functions build output
+functions/lib/
+
+# Firebase / Google (project-specific, often contain IDs)
+google-services.json
+GoogleService-Info.plist
+
+# IDE and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 
 # macOS
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# typescript
-*.tsbuildinfo
+# Plan files and scratch (not needed for build/runtime)
+plan*.md
+PLAN*.md
+**/plans/
+*.plan
+scratch/
+scratch.*
+notes.local.*
 
-# generated native folders
-/ios
-/android
+# Cursor / agent (workspace and chat state, not project source)
+.cursor/
+agent-transcripts/
+
+# Backup and temp
+*.bak
+*.backup
+.cache/
+tmp/
+temp/
+.tmp
+client_secret_279485852262-a49ek78a2ivbesqq7unmlpff7edt7cv8.apps.googleusercontent.com.json
+client_secret_279485852262-lj73bebdtib5ee92p11o1e0ngq6f6iga.apps.googleusercontent.com.json
+docs/DESIGN_ASSETS.md
+docs/GOOGLE_SIGNIN_SETUP.md
